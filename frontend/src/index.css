@@ -1,0 +1,58 @@
+/* Promotion List Styles */
+.promotion-table-container {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.promotion-table-row:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+.promotion-badge {
+  font-weight: 500;
+  padding: 4px 12px;
+}
+
+.promotion-action-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promotion-date-range {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.promotion-date-label {
+  font-size: 12px;
+  color: var(--mantine-color-gray-6);
+}
+
+.promotion-date-value {
+  font-weight: 500;
+}
+
+.promotion-header {
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.promotion-date-input {
+  flex: 1;
+}
+
+.promotion-date-group {
+  gap: 16px !important;
+}
+
+.promotion-date-error {
+  border-color: var(--mantine-color-red-6) !important;
+}

@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    shm_size: 1g
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - '5433:5432'
+
+  redis:
+    container_name: redis
+    image: redis
+    command: redis-server --requirepass ${REDIS_PASS}
+    ports:
+      - '6379:6379'
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: order_management_backend
+    ports:
+      - '4000:4000'
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/${DB_NAME}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./src:/app/src
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: order_management_frontend
+    ports:
+      - '3000:3000'
+    environment:
+      - VITE_API_BASE_URL=http://backend:4000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ../frontend/src:/app/src
+
+volumes:
+  postgres_data:
+  pgdata:
+  pgadmin-data:
